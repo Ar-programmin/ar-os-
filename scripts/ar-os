@@ -1,0 +1,29 @@
+#!/bin/sh
+# Simple keyboard-driven launcher for AR-OS console apps.
+set -eu
+
+if ! command -v dialog >/dev/null 2>&1; then
+    echo "The 'dialog' package is required. Run scripts/configure.sh as root." >&2
+    exit 1
+fi
+if [ ! -t 0 ] || [ ! -t 1 ]; then
+    echo "Run ar-os in an interactive terminal." >&2
+    exit 1
+fi
+
+while :; do
+    choice=$(dialog --clear --stdout --title 'AR-OS v0.2' \
+        --menu 'Choose an app:' 12 54 3 \
+        files 'Browse and manage files' \
+        memory 'Check memory status' \
+        quit 'Exit' 2>/dev/tty) || exit 0
+
+    case "$choice" in
+        files) ar-os-files ;;
+        memory)
+            report=$(ar-os-memory 2>&1) || report='Could not read memory status.'
+            dialog --title 'Memory status' --msgbox "$report" 12 54
+            ;;
+        quit) clear; exit 0 ;;
+    esac
+done
