@@ -1,0 +1,12 @@
+#!/bin/sh
+# Start the AR-OS desktop session as the logged-in user.
+set -eu
+if [ -z "${DISPLAY:-}" ]; then
+    echo "Start this session with ar-os from a local console." >&2
+    exit 1
+fi
+
+# PCManFM draws desktop icons; tint2 provides the lightweight bottom panel.
+pcmanfm --desktop --profile=AR-OS >/dev/null 2>&1 &
+tint2 -c /etc/xdg/tint2/ar-os.tint2rc >/dev/null 2>&1 &
+exec openbox-session

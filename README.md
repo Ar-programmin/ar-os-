@@ -1,49 +1,47 @@
-# AR-OS v0.2
+# AR-OS v0.3
 
-AR-OS is a small, console-first operating system configuration based on Alpine Linux. Version 0.2 adds a simple terminal interface and a lightweight files app while keeping the default installation free of a graphical desktop.
+AR-OS is a lightweight Alpine Linux configuration. Version 0.3 adds an original, compact graphical desktop: a blue bottom panel, application launcher, window controls, desktop icons, and a familiar file manager. The design takes broad inspiration from classic desktop layouts; it does not copy Windows assets or code.
 
-> **RAM note:** Actual memory use depends on hardware, kernel, drivers, and running programs. AR-OS aims to stay lightweight, but cannot guarantee every workload will remain below 1.5 GB. Check with `ar-os-memory`.
+## Memory goal
 
-## What's new in v0.2
+The goal is to keep a typical idle setup below **1.2 GiB (1229 MiB)**, but this is not guaranteed. Memory use depends on the computer, kernel, graphics drivers, and open applications. AR-OS uses Alpine Linux with Openbox, tint2, PCManFM, and xterm rather than a heavyweight desktop environment. `ar-os-memory` reports total and available RAM and whether total RAM is below the goal; it does not enforce a memory cap.
 
-- **AR-OS Files:** a keyboard-driven file picker for browsing folders, viewing and editing files, creating files and folders, copying, moving, and deleting files.
-- **Simple interface:** a text-based menu launched with `ar-os`.
-- **Low overhead:** the interface uses Alpine's `dialog` package; no graphical desktop is installed.
-- Keeps the `ar-os-memory` RAM status command.
+## Desktop
 
-AR-OS is an Alpine-based configuration, not a separately written kernel or custom bootable ISO. The interface requires a terminal. The file manager operates with the permissions of the user who launches it; use a regular user account rather than root for everyday file browsing.
+The desktop is an X11 session using Openbox for windows, tint2 for the panel, and PCManFM for desktop icons and file browsing. The panel includes a small app launcher, Files and Terminal shortcuts, and a clock. The app launcher also opens the memory status tool. These are separate open-source components configured by AR-OS, not a new kernel or a custom bootable ISO.
 
-## Try it in a virtual machine
+## Install on Alpine Linux
 
-1. Download an Alpine Linux ISO from [alpinelinux.org/downloads](https://alpinelinux.org/downloads/).
-2. Create a virtual machine with at least 512 MiB RAM (1 GiB recommended), one CPU, and a virtual disk. Boot the ISO and run `setup-alpine`.
-3. Choose a standard installation and a disk you are willing to erase. **The Alpine installer can format the disk you select.** For a first test, use a VM or spare device, not a disk containing data you need.
-4. Reboot into Alpine, sign in as root, and install Git if needed:
+Use an installed Alpine Linux system. For a first test, use a virtual machine or spare device. The Alpine installer can format the disk you select; do not select a disk containing data you need.
 
-   ```sh
-   apk add git
-   git clone https://github.com/Ar-programmin/ar-os-v0.1.git
-   cd ar-os-v0.1
-   sh scripts/configure.sh
-   reboot
-   ```
+As root, clone the repository and run:
 
-5. Create or sign in to a regular user account, then launch the interface with `ar-os`. Choose **Files** to browse, or **Memory status** to check RAM. You can also launch `ar-os-files` or `ar-os-memory` directly.
+```sh
+apk add git
+git clone https://github.com/Ar-programmin/ar-os-/
+cd ar-os-
+sh scripts/configure.sh
+```
 
-## Configure an existing Alpine install
+Create or use a regular user account, log in on a local text console, and start the desktop with:
 
-Run `sh scripts/configure.sh` as root on Alpine Linux. It installs the small `dialog` package and AR-OS commands, sets the hostname to `ar-os`, and updates the welcome message. Internet access is needed for package installation. The script does not partition or format disks, install a graphical desktop, or disable services.
+```sh
+ar-os
+```
 
-## RAM target
+The first start runs `startx`; after the desktop is running, `ar-os` opens the launcher. Exit the desktop from Openbox's right-click menu. Run `ar-os-files` to open the graphical file manager directly and `ar-os-memory` to inspect RAM.
 
-The target is **less than 1.5 GB (1536 MiB)**. `ar-os-memory` shows total and available memory and reports whether total RAM is below that target. This is a status check, not a hard memory limit. Actual usage changes with hardware, drivers, and applications.
+The installer installs Xorg, Openbox, tint2, PCManFM, and xterm. Graphics hardware may need an additional driver appropriate for the device. It does not partition or format disks, disable services, or automatically start a graphical login manager.
 
 ## Project layout
 
-- `scripts/configure.sh` — repeatable configuration for an installed Alpine system.
-- `scripts/ar-os` — small text menu for the Files and Memory apps.
-- `scripts/ar-os-files` — terminal file manager.
-- `scripts/ar-os-memory` — memory status utility.
+- `scripts/configure.sh` — installs the desktop packages and AR-OS commands.
+- `scripts/ar-os` — starts the desktop or opens its app launcher when already in X.
+- `scripts/ar-os-session` — starts the panel, desktop icons, and Openbox session.
+- `scripts/ar-os-menu` — compact graphical app launcher.
+- `scripts/ar-os-files` — opens PCManFM.
+- `scripts/ar-os-memory` — memory status with the 1.2 GiB target.
+- `config/tint2rc` — AR-OS panel appearance and launchers.
 
 ## License
 

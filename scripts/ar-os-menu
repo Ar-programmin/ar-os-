@@ -1,0 +1,20 @@
+#!/bin/sh
+# Small graphical app chooser. Button actions run as the current user.
+set -eu
+if [ -z "${DISPLAY:-}" ] || ! command -v xmessage >/dev/null 2>&1; then
+    echo "Run ar-os-menu from the AR-OS graphical desktop." >&2
+    exit 1
+fi
+
+while :; do
+    xmessage -center -title 'AR-OS v0.3' \
+        -buttons 'Files:1,Terminal:2,Memory status:3,Close:4' \
+        'Welcome to AR-OS\n\nChoose an app:'
+    choice=$?
+    case "$choice" in
+        1) ar-os-files & ;;
+        2) xterm & ;;
+        3) xterm -title 'AR-OS Memory' -e ar-os-memory & ;;
+        *) exit 0 ;;
+    esac
+done

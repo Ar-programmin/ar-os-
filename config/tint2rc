@@ -1,0 +1,52 @@
+# AR-OS v0.3 tint2 panel: compact blue taskbar with app launchers and clock.
+panel_monitor = all
+panel_position = bottom center horizontal
+panel_size = 100% 34
+panel_margin = 0 0
+panel_padding = 6 3 6
+panel_background_id = 1
+panel_items = LTSBC
+
+rounded = 0
+border_width = 0
+background_color = #163d68 100
+border_color = #163d68 100
+
+# Launcher shortcuts: app menu, Files, and Terminal.
+launcher_padding = 5 3 6
+launcher_background_id = 0
+launcher_icon_size = 22
+launcher_item_app = /usr/share/applications/ar-os-menu.desktop
+launcher_item_app = /usr/share/applications/ar-os-files.desktop
+launcher_item_app = /usr/share/applications/ar-os-terminal.desktop
+
+# Task buttons and clock.
+taskbar_mode = single_desktop
+taskbar_padding = 4 2 4
+taskbar_background_id = 0
+taskbar_active_background_id = 2
+taskbar_name = 0
+taskbar_name_font = sans 9
+ taskbar_name_font_color = #ffffff 100
+taskbar_name_active_font_color = #ffffff 100
+taskbar_name_padding = 4 2
+taskbar_distribute_size = 1
+
+# Panel clock.
+time1_format = %a %H:%M
+time1_font = sans 9
+time1_font_color = #ffffff 100
+clock_padding = 8 2
+clock_background_id = 0
+
+# Small, flat panel backgrounds.
+rounded = 0
+border_width = 0
+background_color = #163d68 100
+border_color = #163d68 100
+
+# tint2 background definitions.
+rounded = 0
+border_width = 0
+background_color = #163d68 100
+border_color = #163d68 100
