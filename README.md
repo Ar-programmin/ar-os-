@@ -1,43 +1,74 @@
-# AR-OS v0.4.1
+# AR-OS v0.4.1.1
 
-AR-OS v0.4.1 packages the configuration and installation steps as repository files for an existing Alpine Linux installation. It keeps the v0.4 lightweight Openbox/tint2 desktop, App Shop, and Task Manager, with the same resource goals:
+AR-OS v0.4.1.1 is an experimental Alpine Linux-based graphical desktop project for x86_64. It includes lightweight desktop scripts, App Shop placeholders, a Task Manager, and a reproducible ISO build using Alpine's standard `mkimage` tooling.
 
-- **RAM goal:** about **1.1 GiB (1126 MiB)** for an idle desktop. This is a goal, not a cap or guarantee. Browser, YouTube video, Roblox website, graphics drivers, and other apps may exceed it. Chromium is not installed by default.
-- **Disk goal:** about **2–2.5 GB** for a minimal configured system. Real installed size varies by Alpine release, architecture, existing packages, cache, drivers, and optional applications. The script does not enforce a fixed disk size. A 4 GB virtual disk is recommended to leave room for Alpine, package changes, and user files.
+## Important scope
 
-This repository is **not a bootable ISO** and does not automate disk partitioning. Install Alpine first, then use the included preflight and install scripts. Never run partitioning or formatting commands on a disk with data you need.
+This repository provides a build recipe. It does **not** guarantee that a generated image is complete, bootable, or compatible with every firmware or virtual machine. Build and test the image on a genuine Alpine Linux x86_64 host before distributing it.
 
-## Install
+Resource targets are goals, not enforcement limits:
 
-On an installed Alpine Linux system, sign in as root and run:
+- idle RAM: approximately 1.1 GiB
+- base disk: approximately 2–2.5 GB
+- Chromium: optional and not installed in the base image
+- browsers and video apps can use substantially more RAM
+
+## Build the ISO
+
+On an Alpine Linux x86_64 host:
 
 ```sh
-apk add --no-cache git
-git clone https://github.com/Ar-programmin/ar-os-/
+sudo -i
+apk add git alpine-sdk alpine-conf mtools dosfstools syslinux xorriso squashfs-tools grub-bios grub-efi
+setup-apkrepos -f
+setup-disk -c
+cd /tmp
+git clone https://github.com/Ar-programmin/ar-os-.git
 cd ar-os-
-sh scripts/preflight.sh
-sh scripts/install.sh
+sh scripts/build-iso.sh
 ```
 
-The install script reads the package list in `config/packages.txt`, installs those Alpine packages, installs the AR-OS commands and desktop shortcut configuration, and leaves Chromium optional to keep the base footprint lower. Review and edit that package list before installing if you want to customize the base set. It does not erase, partition, or format disks and does not disable services.
+The script must be run as root. Its output is written under `dist/`.
 
-Create or use a regular user account. Log in on a local console and run `ar-os` to start the desktop. App Shop provides Chromium as an optional install, YouTube, Google Chrome's official download page, and the Roblox website. Chrome has no native Alpine/musl package; Roblox Player is not officially supported on Alpine. The web shortcuts do not claim those products will run as native apps.
+## Build result
 
-## Included setup files
+A successful build produces an ISO that must be tested in QEMU or VirtualBox with an appropriate firmware mode. Keep at least 4 GB of virtual disk and 1 GB RAM for initial testing.
 
-- `config/packages.txt` — desktop package manifest used by the installer.
-- `config/resource-targets.conf` — documented RAM and disk targets.
-- `config/tint2rc` — AR-OS panel configuration.
-- `scripts/preflight.sh` — checks Alpine/root prerequisites and reports disk/RAM state before changes.
-- `scripts/install.sh` — preflight plus configuration entry point.
-- `scripts/configure.sh` — installs configured packages and app shortcuts.
-- `scripts/ar-os-task-manager` — RAM and process viewer.
-- `scripts/ar-os-app-shop` — optional browser and web-app launcher.
+The build uses Alpine package repositories to assemble the root filesystem. Package availability and downloaded package sizes vary, so the 2–2.5 GB disk target is not guaranteed.
 
-## Verify after install
+## Installed desktop
 
-Run `ar-os-task-manager` to inspect memory and processes, `ar-os-memory` for a summary, and `df -h /` to inspect root filesystem usage. Memory and disk vary with your machine and installed applications; the tools report current usage rather than enforcing the targets.
+- Openbox window manager
+- tint2 compact panel
+- PCManFM file manager
+- Xorg and xterm
+- AR-OS launcher
+- AR-OS App Shop
+- AR-OS Task Manager
+- optional Chromium installation through App Shop
+
+YouTube and Roblox are web shortcuts, not native Linux ports. Google Chrome has no native Alpine/musl package, and Roblox Player is not officially supported on Alpine Linux.
+
+## Repository layout
+
+- `build/ar-os.profile` — Alpine mkimage profile
+- `build/overlay/etc/*` — generated system defaults
+- `scripts/build-iso.sh` — complete Alpine ISO build entry point
+- `scripts/validate-iso.sh` — basic ISO checks
+- `scripts/configure.sh` — installed-system configuration
+- `scripts/install.sh` — install entry point
+- `scripts/preflight.sh` — resource and prerequisite check
+
+## Test in QEMU
+
+After the ISO is generated:
+
+```sh
+qemu-system-x86_64 -m 1024 -smp 2 -cdrom dist/ar-os-v0.4.1.1-x86_64.iso -boot d -enable-kvm
+```
+
+Omit `-enable-kvm` if KVM is unavailable. Use 2048 MiB initially if 1024 MiB does not boot reliably.
 
 ## License
 
-No license has been selected yet.
+No software license has been selected yet. Alpine Linux and third-party packages retain their original licenses.
