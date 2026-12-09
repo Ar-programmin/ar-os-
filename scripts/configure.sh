@@ -1,6 +1,4 @@
 #!/bin/sh
-# Install and configure AR-OS desktop packages on an existing Alpine system.
-# Does not partition disks, format filesystems, disable services, or make users.
 set -eu
 
 if [ "$(id -u)" -ne 0 ]; then

@@ -1,59 +1,63 @@
 # AR-OS v0.5.1.1
 
-AR-OS v0.5.1.1 is an experimental Alpine Linux x86_64 desktop project with an improved, guided setup flow and a built-in Galculator launcher.
+AR-OS v0.5.1.1 is an experimental Alpine Linux x86_64 desktop project with an improved guided setup flow, calculator, and a blue underwater desktop background.
 
-> AR-OS setup configures an **already-installed Alpine Linux system**. It is not a disk installer and will not partition, format, or erase drives. Back up important data before installing packages or changing desktop settings.
+> AR-OS setup configures an already-installed Alpine Linux system. It is not a disk installer and does not partition, format, or erase drives. Back up important data before package installation or desktop changes.
 
-## Improved setup
+## Desktop
 
-1. Install Alpine Linux using its official installation instructions and complete `setup-alpine`.
-2. Boot the installed Alpine system, sign in as root, and verify networking/repositories.
-3. Run the preflight-only check first if you like:
+- Original blue aquatic wallpaper bundled in the repository
+- Openbox window manager and tint2 taskbar
+- PCManFM desktop
+- Application launcher, Files, Task Manager, App Shop, and Terminal
+- Galculator launcher
 
-   ```sh
-   sh scripts/install.sh --check-only
-   ```
-
-4. Download the project and run the guided installer:
-
-   ```sh
-   apk add git
-   cd /tmp
-   git clone https://github.com/Ar-programmin/ar-os-.git
-   cd ar-os-
-   sh scripts/install.sh
-   ```
-
-The installer checks Alpine, architecture, free disk space, memory, and repository configuration, then asks before proceeding. `--check-only` makes no changes. `--yes` skips the interactive confirmation for scripted use, but still does not perform disk or account operations:
+## Install onto an existing Alpine system
 
 ```sh
-sh scripts/install.sh --yes
+apk add git
+cd /tmp
+git clone https://github.com/Ar-programmin/ar-os-.git
+cd ar-os-
+sh scripts/install.sh --check-only
+sh scripts/install.sh
 ```
 
-Setup installs packages from the configured Alpine repositories and configures the desktop. Existing tint2, Openbox autostart, hostname, and MOTD files are backed up with `.ar-os-v0.5.1.1-backup` suffixes before replacement. The installer does not create user accounts, set passwords, or install Alpine onto a disk.
+Use `sh scripts/install.sh --yes` for scripted setup after reviewing the script and preflight output. The installer never partitions or formats disks and never creates accounts or passwords.
 
-After setup, sign in as your regular user on a local console and run:
+It performs read-only preflight checks, asks for confirmation, and backs up existing tint2, Openbox, hostname, and MOTD settings before replacing them.
+
+After setup:
 
 ```sh
 startx
 ```
 
-## Desktop
+Sign in as a regular user; do not run the desktop session as root.
 
-- Openbox window manager and tint2 taskbar
-- PCManFM desktop and the current AR-OS wallpaper
-- Application launcher, Files, Task Manager, App Shop, and Terminal
-- Calculator: choose it from the AR-OS menu or run `ar-os-calculator` (Galculator)
+## Wallpaper
 
-Resource use and package availability depend on hardware and Alpine repositories.
+The default AR-OS wallpaper is `config/ar-os-wallpaper.svg`. It is an original blue underwater-style SVG, so it is bundled locally and requires no external image host.
 
-## Wallpapers for v0.5.1.1
+The setup installs it at:
 
-The two supplied landscape images are intended as selectable desktop backgrounds. To include the exact photographs in the repository/build, add them as `config/backgrounds/mountain.jpg` and `config/backgrounds/meadow.jpg` (or provide direct image URLs). The chat attachments are not available to the repository file-writing tool as raw image files, so they cannot be embedded faithfully from this turn alone. The setup continues to use the included AR-OS wallpaper until those image assets are added.
+```text
+/usr/share/backgrounds/ar-os/ar-os-v0.5.1.1.svg
+```
+
+Openbox autostart uses `feh --bg-fill` and falls back to a blue desktop if `feh` cannot render the SVG.
+
+## Calculator
+
+Choose Calculator in the AR-OS launcher or run:
+
+```sh
+ar-os-calculator
+```
+
+The package manifest includes Galculator.
 
 ## Optional ISO build
-
-The ISO build is experimental. Build only on Alpine Linux x86_64, then test in a virtual machine before relying on it. It is separate from the installed-system setup described above.
 
 ```sh
 sudo -i
@@ -65,17 +69,7 @@ cd ar-os-
 sh scripts/build-iso.sh
 ```
 
-A successful build does not guarantee compatibility with every device or firmware.
-
-## Project map
-
-- `scripts/install.sh` — guided setup with `--check-only` and `--yes`
-- `scripts/preflight.sh` — read-only system and repository checks
-- `scripts/configure.sh` — package installation and desktop setup with config backups
-- `scripts/ar-os-calculator` — Galculator launcher
-- `config/packages.txt` — desktop package manifest
-- `config/ar-os-wallpaper.svg` — included default wallpaper
-- `scripts/build-iso.sh` — experimental ISO build entry point
+Testing in a virtual machine is strongly recommended before hardware use.
 
 ## License
 

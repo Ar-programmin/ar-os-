@@ -1,27 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
   <defs>
-    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#31bee7"/>
-      <stop offset="0.45" stop-color="#168dd1"/>
-      <stop offset="1" stop-color="#09639e"/>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#35a9ef"/>
+      <stop offset="0.48" stop-color="#1680c9"/>
+      <stop offset="1" stop-color="#073f7a"/>
     </linearGradient>
-    <radialGradient id="light" cx="55%" cy="44%" r="60%">
-      <stop offset="0" stop-color="#73d5ef" stop-opacity=".42"/>
-      <stop offset="1" stop-color="#073d78" stop-opacity=".18"/>
+    <radialGradient id="glow" cx="74%" cy="24%" r="58%">
+      <stop offset="0" stop-color="#bdeaff" stop-opacity=".48"/>
+      <stop offset=".55" stop-color="#70c8f1" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#03284f" stop-opacity=".35"/>
     </radialGradient>
   </defs>
-  <rect width="1280" height="720" fill="url(#water)"/>
-  <rect width="1280" height="720" fill="url(#light)"/>
-  <g fill="#cdefff" opacity=".12">
-    <circle cx="410" cy="215" r="2"/><circle cx="420" cy="202" r="3"/><circle cx="433" cy="225" r="2"/>
-    <circle cx="820" cy="420" r="2"/><circle cx="832" cy="408" r="3"/><circle cx="846" cy="427" r="2"/>
+  <rect width="1280" height="720" fill="url(#sky)"/>
+  <rect width="1280" height="720" fill="url(#glow)"/>
+  <g fill="#e7f7ff" opacity=".24">
+    <circle cx="142" cy="116" r="2"/><circle cx="191" cy="94" r="3"/><circle cx="246" cy="138" r="2"/>
+    <circle cx="900" cy="170" r="2"/><circle cx="951" cy="122" r="3"/><circle cx="1014" cy="190" r="2"/>
   </g>
-  <g transform="translate(790 305) rotate(-10)">
-    <ellipse cx="0" cy="0" rx="72" ry="35" fill="#145d84" opacity=".9"/>
-    <ellipse cx="-20" cy="-2" rx="55" ry="26" fill="#28a6c7" opacity=".82"/>
-    <path d="M55 0 L112 -34 L92 4 L112 38 Z" fill="#d95e54" opacity=".85"/>
-    <path d="M-5 -24 C36 -64 72 -42 68 -20 C53 -14 24 -12 -5 -24Z" fill="#6dc8d0" opacity=".8"/>
-    <circle cx="-50" cy="-7" r="4" fill="#081b28"/>
+  <path d="M0 560 C210 520 385 590 610 548 C820 510 1010 565 1280 520 L1280 720 L0 720Z" fill="#06345f" opacity=".55"/>
+  <path d="M0 610 C180 570 420 635 650 598 C870 562 1040 620 1280 584 L1280 720 L0 720Z" fill="#052a50" opacity=".68"/>
+  <g transform="translate(815 348)">
+    <ellipse cx="0" cy="0" rx="108" ry="52" fill="#0c5c8d" opacity=".9"/>
+    <ellipse cx="-30" cy="-4" rx="78" ry="38" fill="#2aa2c9" opacity=".82"/>
+    <path d="M76 0 L151 -42 L126 4 L154 48 Z" fill="#75d0df" opacity=".82"/>
+    <path d="M-8 -38 C44 -82 96 -61 92 -33 C70 -21 28 -22 -8 -38Z" fill="#92dce6" opacity=".76"/>
+    <circle cx="-72" cy="-10" r="6" fill="#071a28"/>
   </g>
-  <rect y="680" width="1280" height="40" fill="#153658" opacity=".82"/>
+  <rect y="680" width="1280" height="40" fill="#082a50" opacity=".78"/>
 </svg>
