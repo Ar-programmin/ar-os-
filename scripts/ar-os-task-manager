@@ -1,0 +1,63 @@
+#!/bin/sh
+# Lightweight task manager: memory summary and top resident-memory processes.
+set -eu
+if [ -z "${DISPLAY:-}" ] || ! command -v dialog >/dev/null 2>&1; then
+    echo "Run ar-os-task-manager from the AR-OS graphical desktop." >&2
+    exit 1
+fi
+if ! command -v ps >/dev/null 2>&1; then
+    dialog --title 'Task Manager' --msgbox 'Process viewer missing. Ask an administrator to install procps.' 8 64
+    exit 1
+fi
+
+report_file=$(mktemp "${TMPDIR:-/tmp}/ar-os-task.XXXXXX")
+trap 'rm -f "$report_file"' EXIT HUP INT TERM
+
+while :; do
+    choice=$(dialog --clear --stdout --title 'AR-OS Task Manager' \
+        --menu 'View system resource use:' 12 64 3 \
+        memory 'Memory summary' \
+        processes 'Processes sorted by resident memory' \
+        live 'Live process monitor (top)' \
+        close 'Close' 2>/dev/tty) || exit 0
+    case "$choice" in
+        memory)
+            if [ -r /proc/meminfo ]; then
+                awk '
+                    /^MemTotal:/ { total=$2 }
+                    /^MemAvailable:/ { available=$2 }
+                    END {
+                        if (!total) { print "Unable to read total RAM."; exit }
+                        if (!available) available=0
+                        used=total-available
+                        printf "AR-OS v0.4 Task Manager\n\n"
+                        printf "Total:     %.0f MiB\n", total/1024
+                        printf "In use:    %.0f MiB (total minus available)\n", used/1024
+                        printf "Available: %.0f MiB\n\n", available/1024
+                        printf "Idle goal: below 1.1 GiB (1126 MiB)\n"
+                        print "This is a target, not a memory limit."
+                    }' /proc/meminfo > "$report_file"
+                dialog --title 'Memory usage' --textbox "$report_file" 14 66
+            else
+                dialog --title 'Memory usage' --msgbox 'Cannot read /proc/meminfo.' 8 60
+            fi
+            ;;
+        processes)
+            {
+                printf 'PID      COMMAND                    %%MEM    RSS MiB\n'
+                printf '%s\n' '-----------------------------------------------------'
+                ps -eo pid=,comm=,pmem=,rss= --sort=-rss | awk 'NR<=26 { printf "%-8s %-26s %5s %8.1f\n", $1, $2, $3, $4/1024 }'
+                printf '\nRSS is resident memory; shared pages can appear in multiple processes.\n'
+            } > "$report_file"
+            dialog --title 'Largest processes by RSS' --textbox "$report_file" 22 76
+            ;;
+        live)
+            if command -v top >/dev/null 2>&1; then
+                xterm -title 'AR-OS Live Task Manager' -e top
+            else
+                dialog --title 'Task Manager' --msgbox 'top is unavailable; install procps.' 8 60
+            fi
+            ;;
+        close) exit 0 ;;
+    esac
+done

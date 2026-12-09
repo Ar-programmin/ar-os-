@@ -1,20 +1,25 @@
 #!/bin/sh
-# Small graphical app chooser. Button actions run as the current user.
+# Simple AR-OS desktop launcher.
 set -eu
-if [ -z "${DISPLAY:-}" ] || ! command -v xmessage >/dev/null 2>&1; then
+if [ -z "${DISPLAY:-}" ] || ! command -v dialog >/dev/null 2>&1; then
     echo "Run ar-os-menu from the AR-OS graphical desktop." >&2
     exit 1
 fi
-
 while :; do
-    xmessage -center -title 'AR-OS v0.3' \
-        -buttons 'Files:1,Terminal:2,Memory status:3,Close:4' \
-        'Welcome to AR-OS\n\nChoose an app:'
-    choice=$?
+    choice=$(dialog --clear --stdout --title 'AR-OS v0.4' \
+        --menu 'Choose an app:' 16 60 6 \
+        files 'Files' \
+        terminal 'Terminal' \
+        task 'Task Manager — RAM and processes' \
+        shop 'App Shop — browser and web apps' \
+        memory 'RAM summary' \
+        close 'Close launcher' 2>/dev/tty) || exit 0
     case "$choice" in
-        1) ar-os-files & ;;
-        2) xterm & ;;
-        3) xterm -title 'AR-OS Memory' -e ar-os-memory & ;;
-        *) exit 0 ;;
+        files) ar-os-files & ;;
+        terminal) xterm & ;;
+        task) ar-os-task-manager & ;;
+        shop) ar-os-app-shop & ;;
+        memory) xterm -title 'AR-OS Memory' -e ar-os-memory & ;;
+        close) exit 0 ;;
     esac
 done

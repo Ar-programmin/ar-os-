@@ -1,5 +1,5 @@
 #!/bin/sh
-# Report memory availability and whether total RAM is below the v0.3 goal.
+# AR-OS v0.4 memory summary. Target is an idle-use goal, not an enforced cap.
 set -eu
 if [ ! -r /proc/meminfo ]; then
     echo "Cannot read /proc/meminfo; is procfs mounted?" >&2
@@ -10,18 +10,19 @@ mem_available_kib=$(awk '/^MemAvailable:/ { print $2; exit }' /proc/meminfo)
 case "${mem_total_kib:-}" in
     ''|*[!0-9]*) echo "Could not determine total memory." >&2; exit 1 ;;
 esac
-if [ -z "${mem_available_kib:-}" ]; then
-    mem_available_kib=$(awk '/^MemFree:/ { print $2; exit }' /proc/meminfo)
-fi
+case "${mem_available_kib:-}" in
+    ''|*[!0-9]*) mem_available_kib=$(awk '/^MemFree:/ { print $2; exit }' /proc/meminfo) ;;
+esac
 case "${mem_available_kib:-}" in
     ''|*[!0-9]*) mem_available_kib=0 ;;
 esac
 awk -v total="$mem_total_kib" -v available="$mem_available_kib" '
 BEGIN {
-    printf "AR-OS v0.3 memory status\n"
-    printf "Total:     %.0f MiB\n", total / 1024
-    printf "Available: %.0f MiB\n", available / 1024
-    if (total < 1229 * 1024) print "RAM goal: below 1.2 GiB"
-    else print "RAM goal: system has 1.2 GiB or more"
-    print "Note: this reports RAM; it does not limit application usage."
+    printf "AR-OS v0.4 memory status\n"
+    printf "Total:     %.0f MiB\n", total/1024
+    printf "In use:    %.0f MiB (total minus available)\n", (total-available)/1024
+    printf "Available: %.0f MiB\n", available/1024
+    if (total-available < 1126*1024) print "Idle target: below 1.1 GiB"
+    else print "Idle target: current use is at/above 1.1 GiB"
+    print "Note: browsers and video can use more; this does not enforce a limit."
 }'

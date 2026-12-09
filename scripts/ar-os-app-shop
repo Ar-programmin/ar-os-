@@ -1,0 +1,49 @@
+#!/bin/sh
+# AR-OS app shop: optional Chromium and safe web shortcuts. No silent installs.
+set -eu
+if [ -z "${DISPLAY:-}" ] || ! command -v dialog >/dev/null 2>&1; then
+    echo "Run ar-os-app-shop from the AR-OS graphical desktop." >&2
+    exit 1
+fi
+
+message() { dialog --title 'AR-OS App Shop' --msgbox "$1" 10 70; }
+launch_url() {
+    url=$1
+    if command -v chromium >/dev/null 2>&1; then
+        chromium --new-window "$url" >/dev/null 2>&1 &
+        return 0
+    fi
+    if dialog --title 'Chromium required' --yesno "Chromium is optional and is not installed. Install it from Alpine repositories now?\n\nThis downloads packages and requires doas permission or an administrator." 12 70; then
+        if command -v doas >/dev/null 2>&1 && doas apk add --no-cache chromium; then
+            chromium --new-window "$url" >/dev/null 2>&1 &
+        else
+            message "Could not install Chromium. Ask an administrator to run:\n\napk add --no-cache chromium"
+        fi
+    fi
+}
+
+while :; do
+    choice=$(dialog --clear --stdout --title 'AR-OS App Shop' \
+        --menu 'Choose a web app or browser:' 16 72 5 \
+        chromium 'Install / open Chromium (optional)' \
+        youtube 'YouTube website (requires Chromium)' \
+        chrome 'Google Chrome download page (not native on Alpine)' \
+        roblox 'Roblox website (Player unsupported on Alpine)' \
+        close 'Back to desktop' 2>/dev/tty) || exit 0
+    case "$choice" in
+        chromium)
+            if command -v chromium >/dev/null 2>&1; then
+                chromium >/dev/null 2>&1 &
+            else
+                launch_url 'about:blank'
+            fi
+            ;;
+        youtube) launch_url 'https://www.youtube.com/' ;;
+        chrome) launch_url 'https://www.google.com/chrome/' ;;
+        roblox)
+            message 'Opening the Roblox website only. Roblox Player is not officially supported on Alpine Linux; this shortcut cannot install or run Roblox games.'
+            launch_url 'https://www.roblox.com/'
+            ;;
+        close) exit 0 ;;
+    esac
+done

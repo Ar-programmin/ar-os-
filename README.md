@@ -1,47 +1,51 @@
-# AR-OS v0.3
+# AR-OS v0.4
 
-AR-OS is a lightweight Alpine Linux configuration. Version 0.3 adds an original, compact graphical desktop: a blue bottom panel, application launcher, window controls, desktop icons, and a familiar file manager. The design takes broad inspiration from classic desktop layouts; it does not copy Windows assets or code.
+AR-OS is a lightweight desktop setup based on Alpine Linux. Version 0.4 adds an app shop for web apps, a task manager, and a pre-install configuration script. The desktop keeps the compact Openbox/tint2 design.
 
-## Memory goal
+## Resource targets (not guarantees)
 
-The goal is to keep a typical idle setup below **1.2 GiB (1229 MiB)**, but this is not guaranteed. Memory use depends on the computer, kernel, graphics drivers, and open applications. AR-OS uses Alpine Linux with Openbox, tint2, PCManFM, and xterm rather than a heavyweight desktop environment. `ar-os-memory` reports total and available RAM and whether total RAM is below the goal; it does not enforce a memory cap.
+- **Memory:** aim for an idle desktop below **1.1 GiB (1126 MiB)**. This is not a hard limit. Browsers, video playback, Roblox, hardware drivers, and other apps can exceed it; check live use in **Task Manager**.
+- **Disk:** aim for an installation around **2–2.5 GB**. Exact usage depends on Alpine version, architecture, caches, drivers, and optional applications. Chromium is optional and consumes additional disk and RAM. This project does not yet produce a custom ISO or guarantee a fixed installed size.
 
-## Desktop
+## Apps and compatibility
 
-The desktop is an X11 session using Openbox for windows, tint2 for the panel, and PCManFM for desktop icons and file browsing. The panel includes a small app launcher, Files and Terminal shortcuts, and a clock. The app launcher also opens the memory status tool. These are separate open-source components configured by AR-OS, not a new kernel or a custom bootable ISO.
+- **Chromium** is available as an optional Alpine package through App Shop. It is the lightweight browser option, not Google Chrome.
+- **YouTube** opens in Chromium when installed.
+- **Google Chrome** opens Google's official download page. Google does not provide a native Alpine/musl package; do not install Debian/RPM packages on Alpine.
+- **Roblox** opens the Roblox website. Roblox Player is not officially supported on Alpine Linux, so the website shortcut does not promise that games will run. Avoid unofficial clients or installers.
 
-## Install on Alpine Linux
+## Prepare and install
 
-Use an installed Alpine Linux system. For a first test, use a virtual machine or spare device. The Alpine installer can format the disk you select; do not select a disk containing data you need.
+This repository provides a configuration script for an **already installed Alpine Linux system**; it is not a bootable installer. The script installs the desktop and writes application shortcuts before the first AR-OS session. It does not partition or format disks, disable services, or make a custom ISO. For a test, use a VM or spare device and do not select a disk containing data you need during Alpine setup.
 
-As root, clone the repository and run:
+After installing Alpine and logging in as root, run:
 
 ```sh
-apk add git
+apk add --no-cache git
 git clone https://github.com/Ar-programmin/ar-os-/
 cd ar-os-
 sh scripts/configure.sh
 ```
 
-Create or use a regular user account, log in on a local text console, and start the desktop with:
+Create or use a regular user account. Log in on a local console and run `ar-os`. Use the launcher for Files, Terminal, Task Manager, and App Shop. Chromium can be installed from App Shop (the regular user needs `doas` permission); otherwise ask the administrator to run `apk add --no-cache chromium`.
 
-```sh
-ar-os
-```
+## Included commands
 
-The first start runs `startx`; after the desktop is running, `ar-os` opens the launcher. Exit the desktop from Openbox's right-click menu. Run `ar-os-files` to open the graphical file manager directly and `ar-os-memory` to inspect RAM.
+- `ar-os` — start the desktop or open its app launcher.
+- `ar-os-app-shop` — launch the browser/web shortcuts and view compatibility notes.
+- `ar-os-task-manager` — inspect total/available RAM and processes sorted by resident memory.
+- `ar-os-memory` — print a concise RAM report.
+- `ar-os-files` — open the file manager.
 
-The installer installs Xorg, Openbox, tint2, PCManFM, and xterm. Graphics hardware may need an additional driver appropriate for the device. It does not partition or format disks, disable services, or automatically start a graphical login manager.
+The task manager is a lightweight process/RAM viewer, not a resource limiter. No app is installed without user/admin action from App Shop.
 
 ## Project layout
 
-- `scripts/configure.sh` — installs the desktop packages and AR-OS commands.
-- `scripts/ar-os` — starts the desktop or opens its app launcher when already in X.
-- `scripts/ar-os-session` — starts the panel, desktop icons, and Openbox session.
-- `scripts/ar-os-menu` — compact graphical app launcher.
-- `scripts/ar-os-files` — opens PCManFM.
-- `scripts/ar-os-memory` — memory status with the 1.2 GiB target.
-- `config/tint2rc` — AR-OS panel appearance and launchers.
+- `scripts/configure.sh` — installs dependencies and registers app shortcuts.
+- `scripts/ar-os-menu` — desktop app launcher.
+- `scripts/ar-os-app-shop` — optional Chromium install and web app shortcuts.
+- `scripts/ar-os-task-manager` — RAM and process viewer.
+- `scripts/ar-os-memory` — RAM report using the 1.1 GiB target.
 
 ## License
 
