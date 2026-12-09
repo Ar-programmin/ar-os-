@@ -1,0 +1,13 @@
+#!/bin/sh
+# Launch the included Galculator application in the AR-OS desktop.
+set -eu
+
+if [ -z "${DISPLAY:-}" ]; then
+    echo "Open the AR-OS graphical desktop before starting the calculator." >&2
+    exit 1
+fi
+if ! command -v galculator >/dev/null 2>&1; then
+    echo "Galculator is not installed. Run the AR-OS installer on Alpine." >&2
+    exit 1
+fi
+exec galculator "$@"

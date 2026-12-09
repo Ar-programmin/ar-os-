@@ -1,16 +1,17 @@
-# AR-OS v0.5 package manifest
-# Keep Chrome and other large applications optional.
+# AR-OS v0.5.1 package manifest
+# Installed by scripts/configure.sh from configured Alpine repositories.
 bash
 openbox
+openbox-xdg-autostart
 tint2
 pcmanfm
 feh
 conky
 yad
+galculator
 xorg-server
 xinit
 xterm
-xdialog
 dialog
 procps
 util-linux

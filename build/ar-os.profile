@@ -1,5 +1,5 @@
-# AR-OS v0.5 build profile
-profile="AR-OS v0.5 x86_64"
+# AR-OS v0.5.1 Alpine ISO package profile
+profile="AR-OS v0.5.1 x86_64"
 arch="x86_64"
 kernel_cmdline="quiet"
 
@@ -13,6 +13,7 @@ packages="\
   feh \
   conky \
   yad \
+  galculator \
   xorg-server \
   xinit \
   xterm \
