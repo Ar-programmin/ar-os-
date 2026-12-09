@@ -1,63 +1,41 @@
-# AR-OS v0.5.1.1
+# AR-OS v0.6 — modern blue desktop
 
-AR-OS v0.5.1.1 is an experimental Alpine Linux x86_64 desktop project with an improved guided setup flow, calculator, and a blue underwater desktop background.
+AR-OS v0.6 refreshes the desktop with a locally bundled, blue abstract wallpaper and a modern glass-blue taskbar inspired by familiar desktop layouts. It is an Alpine Linux x86_64 desktop project based on Openbox, tint2, and PCManFM.
 
-> AR-OS setup configures an already-installed Alpine Linux system. It is not a disk installer and does not partition, format, or erase drives. Back up important data before package installation or desktop changes.
+## Wallpaper reliability
 
-## Desktop
+The wallpaper is included as `config/ar-os-wallpaper.svg`; no external URLs or image-host availability are required. Setup installs the SVG under `/usr/share/backgrounds/ar-os/`. At login, `ar-os-wallpaper` converts it to a PNG with `rsvg-convert` before applying it with `feh`. This avoids relying on SVG decoding in feh. If conversion or rendering fails, the desktop safely falls back to a solid blue background.
 
-- Original blue aquatic wallpaper bundled in the repository
-- Openbox window manager and tint2 taskbar
-- PCManFM desktop
-- Application launcher, Files, Task Manager, App Shop, and Terminal
-- Galculator launcher
+## Install on an existing Alpine system
 
-## Install onto an existing Alpine system
+AR-OS setup configures an existing Alpine installation. It is **not** an operating-system disk installer and will not partition, format, or erase disks or create/change user accounts.
 
-```sh
-apk add git
-cd /tmp
-git clone https://github.com/Ar-programmin/ar-os-.git
-cd ar-os-
-sh scripts/install.sh --check-only
-sh scripts/install.sh
-```
+1. Install Alpine Linux using Alpine's installer and complete `setup-alpine`.
+2. Boot into Alpine, log in as root, and confirm the network and repositories work.
+3. Run a read-only preflight, then download and install AR-OS:
 
-Use `sh scripts/install.sh --yes` for scripted setup after reviewing the script and preflight output. The installer never partitions or formats disks and never creates accounts or passwords.
+   ```sh
+   sh scripts/install.sh --check-only
+   apk add git
+   cd /tmp
+   git clone https://github.com/Ar-programmin/ar-os-.git
+   cd ar-os-
+   sh scripts/install.sh
+   ```
 
-It performs read-only preflight checks, asks for confirmation, and backs up existing tint2, Openbox, hostname, and MOTD settings before replacing them.
+The guided setup asks for confirmation and preserves backups of existing desktop configuration. For reviewed automation, `sh scripts/install.sh --yes` skips the prompt. After setup, sign in as a regular user and run `startx`.
 
-After setup:
+## Desktop features
 
-```sh
-startx
-```
-
-Sign in as a regular user; do not run the desktop session as root.
-
-## Wallpaper
-
-The default AR-OS wallpaper is `config/ar-os-wallpaper.svg`. It is an original blue underwater-style SVG, so it is bundled locally and requires no external image host.
-
-The setup installs it at:
-
-```text
-/usr/share/backgrounds/ar-os/ar-os-v0.5.1.1.svg
-```
-
-Openbox autostart uses `feh --bg-fill` and falls back to a blue desktop if `feh` cannot render the SVG.
-
-## Calculator
-
-Choose Calculator in the AR-OS launcher or run:
-
-```sh
-ar-os-calculator
-```
-
-The package manifest includes Galculator.
+- Blue abstract wallpaper with an automatic PNG conversion and solid-color fallback
+- Translucent blue bottom taskbar with app launchers, running-window area, tray, and clock
+- Openbox window manager and PCManFM desktop
+- AR-OS app menu, Files, Task Manager, Calculator, Terminal, and App Shop shortcuts
+- Galculator
 
 ## Optional ISO build
+
+The ISO build is experimental; test it in a VM before relying on it. Build on Alpine Linux x86_64 with network access:
 
 ```sh
 sudo -i
@@ -69,7 +47,7 @@ cd ar-os-
 sh scripts/build-iso.sh
 ```
 
-Testing in a virtual machine is strongly recommended before hardware use.
+A successful build is not a guarantee of compatibility with all firmware or hardware.
 
 ## License
 

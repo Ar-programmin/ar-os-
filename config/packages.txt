@@ -1,11 +1,11 @@
-# AR-OS v0.5.1 package manifest
-# Installed by scripts/configure.sh from configured Alpine repositories.
+# AR-OS v0.6 desktop package manifest
 bash
 openbox
 openbox-xdg-autostart
 tint2
 pcmanfm
 feh
+librsvg
 conky
 yad
 galculator

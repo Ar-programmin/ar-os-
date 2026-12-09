@@ -1,65 +1,60 @@
-# AR-OS v0.5 desktop theme
+# AR-OS v0.6 — modern blue-glass taskbar
 panel_monitor = all
 panel_position = bottom center horizontal
-panel_size = 100% 40
+panel_size = 100% 44
 panel_margin = 0 0
 panel_padding = 8 4 8
 panel_background_id = 1
 panel_items = LTSBC
 
-# Keep the taskbar compact and translucent.
-rounded = 2
+rounded = 4
 border_width = 1
-background_color = #122d4d 92
-border_color = #9dc9ef 72
+background_color = #082b50 94
+border_color = #8bdcff 65
 
-launcher_padding = 4 2 6
+# Compact launcher dock with familiar pinned-app layout.
+launcher_padding = 5 3 7
 launcher_background_id = 0
-launcher_icon_size = 24
+launcher_icon_size = 26
 launcher_item_app = /usr/share/applications/ar-os-menu.desktop
 launcher_item_app = /usr/share/applications/ar-os-files.desktop
 launcher_item_app = /usr/share/applications/ar-os-task-manager.desktop
-launcher_item_app = /usr/share/applications/ar-os-app-shop.desktop
+launcher_item_app = /usr/share/applications/ar-os-calculator.desktop
 launcher_item_app = /usr/share/applications/ar-os-terminal.desktop
 
 taskbar_mode = single_desktop
-taskbar_padding = 3 2 3
+taskbar_padding = 4 3 4
 taskbar_background_id = 0
 taskbar_active_background_id = 2
 taskbar_name = 0
 taskbar_name_font = sans 9
-taskbar_name_font_color = #ffffff 100
+taskbar_name_font_color = #f4fbff 100
 taskbar_name_active_font_color = #ffffff 100
-taskbar_name_padding = 4 2
+taskbar_name_padding = 6 3
 taskbar_distribute_size = 1
 
 time1_format = %H:%M
-time1_timezone =
-time1_font = sans 9
+time1_font = sans 10
 time1_font_color = #ffffff 100
-time2_format = %m/%d/%Y
-time2_timezone =
+time2_format = %a %d %b
 time2_font = sans 8
-time2_font_color = #ffffff 100
-clock_padding = 8 2
+time2_font_color = #d8efff 95
+clock_padding = 9 2
 clock_background_id = 0
 
-battery = 0
-systray_name_filter =
-systray_padding = 4 2 4
+systray_padding = 5 3 5
 systray_background_id = 0
 systray_sort = ascending
 systray_icon_size = 18
 
 tooltip = 1
-tooltip_padding = 4 4
+tooltip_padding = 5 5
 tooltip_show_timeout = 500
 tooltip_hide_timeout = 300
 tooltip_background_id = 3
 tooltip_font_color = #ffffff 100
 tooltip_font = sans 9
 
-# Panel backgrounds
-background1 = #122d4d 92
-background2 = #3d87c2 72
-background3 = #1b1b1b 92
+background1 = #082b50 94
+background2 = #167fc0 78
+background3 = #102e4c 96
