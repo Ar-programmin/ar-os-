@@ -9,12 +9,10 @@ if ! command -v ps >/dev/null 2>&1; then
     dialog --title 'Task Manager' --msgbox 'Process viewer missing. Ask an administrator to install procps.' 8 64
     exit 1
 fi
-
 report_file=$(mktemp "${TMPDIR:-/tmp}/ar-os-task.XXXXXX")
 trap 'rm -f "$report_file"' EXIT HUP INT TERM
-
 while :; do
-    choice=$(dialog --clear --stdout --title 'AR-OS Task Manager' \
+    choice=$(dialog --clear --stdout --title 'AR-OS v0.4.1 Task Manager' \
         --menu 'View system resource use:' 12 64 3 \
         memory 'Memory summary' \
         processes 'Processes sorted by resident memory' \
@@ -29,12 +27,11 @@ while :; do
                     END {
                         if (!total) { print "Unable to read total RAM."; exit }
                         if (!available) available=0
-                        used=total-available
-                        printf "AR-OS v0.4 Task Manager\n\n"
+                        printf "AR-OS v0.4.1 Task Manager\n\n"
                         printf "Total:     %.0f MiB\n", total/1024
-                        printf "In use:    %.0f MiB (total minus available)\n", used/1024
+                        printf "In use:    %.0f MiB (total minus available)\n", (total-available)/1024
                         printf "Available: %.0f MiB\n\n", available/1024
-                        printf "Idle goal: below 1.1 GiB (1126 MiB)\n"
+                        printf "Idle goal: below 1126 MiB (about 1.1 GiB)\n"
                         print "This is a target, not a memory limit."
                     }' /proc/meminfo > "$report_file"
                 dialog --title 'Memory usage' --textbox "$report_file" 14 66

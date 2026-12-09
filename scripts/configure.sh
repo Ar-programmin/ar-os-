@@ -1,5 +1,5 @@
 #!/bin/sh
-# Install AR-OS v0.4 desktop and preconfigure its application shortcuts.
+# Install AR-OS v0.4.1 desktop and preconfigure its application shortcuts.
 # Does not partition disks, format filesystems, or disable services.
 set -eu
 
@@ -8,13 +8,25 @@ if [ "$(id -u)" -ne 0 ]; then
     exit 1
 fi
 if [ ! -r /etc/alpine-release ] || ! command -v apk >/dev/null 2>&1; then
-    echo "AR-OS v0.4 requires an installed Alpine Linux system." >&2
+    echo "AR-OS v0.4.1 requires an installed Alpine Linux system." >&2
     exit 1
 fi
 
 script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-# Chromium is intentionally optional to keep the base install smaller.
-apk add --no-cache xorg-server xinit openbox tint2 pcmanfm xterm xmessage dialog procps
+package_file="$script_dir/../config/packages.txt"
+if [ ! -r "$package_file" ]; then
+    echo "Missing package manifest: $package_file" >&2
+    exit 1
+fi
+packages=$(awk 'NF && $1 !~ /^#/ { printf "%s ", $1 }' "$package_file")
+if [ -z "$packages" ]; then
+    echo "Package manifest is empty." >&2
+    exit 1
+fi
+# Intentional word splitting: packages contains only one package name per line.
+# shellcheck disable=SC2086
+apk add --no-cache $packages
+
 install -d /usr/local/bin /etc/xdg/tint2 /usr/share/applications
 for app in ar-os ar-os-session ar-os-menu ar-os-files ar-os-memory ar-os-app-shop ar-os-task-manager; do
     install -m 0755 "$script_dir/$app" "/usr/local/bin/$app"
@@ -47,8 +59,8 @@ write_desktop ar-os-task-manager 'Task Manager' 'Inspect memory and running proc
 printf '%s\n' 'ar-os' > /etc/hostname
 if command -v hostname >/dev/null 2>&1; then hostname ar-os; fi
 cat > /etc/motd <<'MOTD'
-Welcome to AR-OS v0.4 (Alpine Linux)
+Welcome to AR-OS v0.4.1 (Alpine Linux)
 Log in as a regular user and type ar-os to start the desktop.
 MOTD
-printf '%s\n' 'AR-OS v0.4 configured. Log in as a regular user on a local console and run ar-os.'
-printf '%s\n' 'Optional Chromium and installed disk size depend on your choices and hardware.'
+printf '%s\n' 'AR-OS v0.4.1 installed. Log in as a regular user on a local console and run ar-os.'
+printf '%s\n' 'Chromium is optional; memory and disk targets are estimates, not guarantees.'

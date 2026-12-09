@@ -1,51 +1,42 @@
-# AR-OS v0.4
+# AR-OS v0.4.1
 
-AR-OS is a lightweight desktop setup based on Alpine Linux. Version 0.4 adds an app shop for web apps, a task manager, and a pre-install configuration script. The desktop keeps the compact Openbox/tint2 design.
+AR-OS v0.4.1 packages the configuration and installation steps as repository files for an existing Alpine Linux installation. It keeps the v0.4 lightweight Openbox/tint2 desktop, App Shop, and Task Manager, with the same resource goals:
 
-## Resource targets (not guarantees)
+- **RAM goal:** about **1.1 GiB (1126 MiB)** for an idle desktop. This is a goal, not a cap or guarantee. Browser, YouTube video, Roblox website, graphics drivers, and other apps may exceed it. Chromium is not installed by default.
+- **Disk goal:** about **2–2.5 GB** for a minimal configured system. Real installed size varies by Alpine release, architecture, existing packages, cache, drivers, and optional applications. The script does not enforce a fixed disk size. A 4 GB virtual disk is recommended to leave room for Alpine, package changes, and user files.
 
-- **Memory:** aim for an idle desktop below **1.1 GiB (1126 MiB)**. This is not a hard limit. Browsers, video playback, Roblox, hardware drivers, and other apps can exceed it; check live use in **Task Manager**.
-- **Disk:** aim for an installation around **2–2.5 GB**. Exact usage depends on Alpine version, architecture, caches, drivers, and optional applications. Chromium is optional and consumes additional disk and RAM. This project does not yet produce a custom ISO or guarantee a fixed installed size.
+This repository is **not a bootable ISO** and does not automate disk partitioning. Install Alpine first, then use the included preflight and install scripts. Never run partitioning or formatting commands on a disk with data you need.
 
-## Apps and compatibility
+## Install
 
-- **Chromium** is available as an optional Alpine package through App Shop. It is the lightweight browser option, not Google Chrome.
-- **YouTube** opens in Chromium when installed.
-- **Google Chrome** opens Google's official download page. Google does not provide a native Alpine/musl package; do not install Debian/RPM packages on Alpine.
-- **Roblox** opens the Roblox website. Roblox Player is not officially supported on Alpine Linux, so the website shortcut does not promise that games will run. Avoid unofficial clients or installers.
-
-## Prepare and install
-
-This repository provides a configuration script for an **already installed Alpine Linux system**; it is not a bootable installer. The script installs the desktop and writes application shortcuts before the first AR-OS session. It does not partition or format disks, disable services, or make a custom ISO. For a test, use a VM or spare device and do not select a disk containing data you need during Alpine setup.
-
-After installing Alpine and logging in as root, run:
+On an installed Alpine Linux system, sign in as root and run:
 
 ```sh
 apk add --no-cache git
 git clone https://github.com/Ar-programmin/ar-os-/
 cd ar-os-
-sh scripts/configure.sh
+sh scripts/preflight.sh
+sh scripts/install.sh
 ```
 
-Create or use a regular user account. Log in on a local console and run `ar-os`. Use the launcher for Files, Terminal, Task Manager, and App Shop. Chromium can be installed from App Shop (the regular user needs `doas` permission); otherwise ask the administrator to run `apk add --no-cache chromium`.
+The install script reads the package list in `config/packages.txt`, installs those Alpine packages, installs the AR-OS commands and desktop shortcut configuration, and leaves Chromium optional to keep the base footprint lower. Review and edit that package list before installing if you want to customize the base set. It does not erase, partition, or format disks and does not disable services.
 
-## Included commands
+Create or use a regular user account. Log in on a local console and run `ar-os` to start the desktop. App Shop provides Chromium as an optional install, YouTube, Google Chrome's official download page, and the Roblox website. Chrome has no native Alpine/musl package; Roblox Player is not officially supported on Alpine. The web shortcuts do not claim those products will run as native apps.
 
-- `ar-os` — start the desktop or open its app launcher.
-- `ar-os-app-shop` — launch the browser/web shortcuts and view compatibility notes.
-- `ar-os-task-manager` — inspect total/available RAM and processes sorted by resident memory.
-- `ar-os-memory` — print a concise RAM report.
-- `ar-os-files` — open the file manager.
+## Included setup files
 
-The task manager is a lightweight process/RAM viewer, not a resource limiter. No app is installed without user/admin action from App Shop.
-
-## Project layout
-
-- `scripts/configure.sh` — installs dependencies and registers app shortcuts.
-- `scripts/ar-os-menu` — desktop app launcher.
-- `scripts/ar-os-app-shop` — optional Chromium install and web app shortcuts.
+- `config/packages.txt` — desktop package manifest used by the installer.
+- `config/resource-targets.conf` — documented RAM and disk targets.
+- `config/tint2rc` — AR-OS panel configuration.
+- `scripts/preflight.sh` — checks Alpine/root prerequisites and reports disk/RAM state before changes.
+- `scripts/install.sh` — preflight plus configuration entry point.
+- `scripts/configure.sh` — installs configured packages and app shortcuts.
 - `scripts/ar-os-task-manager` — RAM and process viewer.
-- `scripts/ar-os-memory` — RAM report using the 1.1 GiB target.
+- `scripts/ar-os-app-shop` — optional browser and web-app launcher.
+
+## Verify after install
+
+Run `ar-os-task-manager` to inspect memory and processes, `ar-os-memory` for a summary, and `df -h /` to inspect root filesystem usage. Memory and disk vary with your machine and installed applications; the tools report current usage rather than enforcing the targets.
 
 ## License
 
