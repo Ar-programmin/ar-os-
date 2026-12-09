@@ -2,6 +2,23 @@
 # Guided, non-destructive AR-OS configuration on an existing Alpine system.
 set -eu
 
+usage() {
+    echo "Usage: sh scripts/install.sh [--check-only] [--yes]"
+    echo "  --check-only  Run prerequisite checks without installing anything"
+    echo "  --yes         Skip the prompt (still does not modify disks or accounts)"
+}
+
+check_only=0
+yes=0
+for arg in "$@"; do
+    case "$arg" in
+        --check-only) check_only=1 ;;
+        --yes) yes=1 ;;
+        -h|--help) usage; exit 0 ;;
+        *) echo "Unknown option: $arg" >&2; usage >&2; exit 2 ;;
+    esac
+done
+
 if [ "$(id -u)" -ne 0 ]; then
     echo "Run as root: doas sh scripts/install.sh (or log in as root first)." >&2
     exit 1
@@ -13,39 +30,45 @@ if [ ! -r /etc/alpine-release ] || ! command -v apk >/dev/null 2>&1; then
 fi
 
 script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+sh "$script_dir/preflight.sh"
+if [ "$check_only" -eq 1 ]; then
+    echo "Checks complete. No packages or configuration were changed."
+    exit 0
+fi
 
 cat <<'NOTICE'
-AR-OS v0.5.1 guided setup
+AR-OS v0.5.1.1 guided setup
 
-This will install packages from your configured Alpine repositories and
-write AR-OS desktop configuration. It will NOT partition, format, or erase
-a disk, create accounts, or change passwords.
+This installs AR-OS packages and desktop settings on this existing Alpine
+installation. It does NOT install Alpine, erase/partition/format disks,
+create accounts, or change passwords. Existing AR-OS configuration files
+will be backed up before they are replaced.
 
-Ensure you have a backup and a working network connection.
+Back up important data and ensure networking and Alpine repositories work.
 NOTICE
 
-if [ ! -r /dev/tty ]; then
-    echo "Interactive confirmation requires a terminal. Run this script from a console." >&2
-    exit 1
+if [ "$yes" -ne 1 ]; then
+    if [ ! -r /dev/tty ]; then
+        echo "Interactive confirmation requires a terminal. Run from a console or use --yes." >&2
+        exit 1
+    fi
+    printf 'Continue with AR-OS setup? [y/N] '
+    IFS= read -r answer </dev/tty
+    case "$answer" in
+        y|Y|yes|YES) ;;
+        *) echo "Setup cancelled; no changes made."; exit 0 ;;
+    esac
 fi
-printf 'Continue with AR-OS setup? [y/N] '
-IFS= read -r answer </dev/tty
-case "$answer" in
-    y|Y|yes|YES) ;;
-    *) echo "Setup cancelled; no changes made."; exit 0 ;;
-esac
 
-sh "$script_dir/preflight.sh"
 sh "$script_dir/configure.sh"
-
 cat <<'DONE'
-AR-OS v0.5.1 setup is complete.
+AR-OS v0.5.1.1 desktop setup is complete.
 
 Next:
   1. Log out of the root account.
   2. Log in as your regular Alpine user on a local console.
   3. Run: startx
 
-If you have not created a regular user yet, use Alpine's documented
-user-management tools. This script never creates accounts or passwords.
+If Alpine is not installed yet, use Alpine's official installation
+instructions and setup-alpine first. AR-OS setup will not partition disks.
 DONE

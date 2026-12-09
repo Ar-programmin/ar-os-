@@ -1,44 +1,59 @@
-# AR-OS v0.5.1
+# AR-OS v0.5.1.1
 
-AR-OS v0.5.1 is an experimental Alpine Linux x86_64 desktop project. It includes the blue Openbox/tint2 desktop, a calculator, and a safer, clearer guided installer for an **already-installed Alpine system**.
+AR-OS v0.5.1.1 is an experimental Alpine Linux x86_64 desktop project with an improved, guided setup flow and a built-in Galculator launcher.
 
-> The installer configures the current Alpine installation. It does not partition or format disks and is not an operating-system disk installer. Back up important data before changing system configuration. ISO builds are experimental and should be tested before use.
+> AR-OS setup configures an **already-installed Alpine Linux system**. It is not a disk installer and will not partition, format, or erase drives. Back up important data before installing packages or changing desktop settings.
 
-## Install AR-OS on Alpine
+## Improved setup
 
-First install Alpine Linux using its official installer and complete `setup-alpine`. Boot the installed system, log in as root, and make sure networking and Alpine package repositories work. The AR-OS installer refuses to run on non-Alpine systems and asks for confirmation before installing packages or changing desktop configuration.
+1. Install Alpine Linux using its official installation instructions and complete `setup-alpine`.
+2. Boot the installed Alpine system, sign in as root, and verify networking/repositories.
+3. Run the preflight-only check first if you like:
+
+   ```sh
+   sh scripts/install.sh --check-only
+   ```
+
+4. Download the project and run the guided installer:
+
+   ```sh
+   apk add git
+   cd /tmp
+   git clone https://github.com/Ar-programmin/ar-os-.git
+   cd ar-os-
+   sh scripts/install.sh
+   ```
+
+The installer checks Alpine, architecture, free disk space, memory, and repository configuration, then asks before proceeding. `--check-only` makes no changes. `--yes` skips the interactive confirmation for scripted use, but still does not perform disk or account operations:
 
 ```sh
-apk add git
-cd /tmp
-git clone https://github.com/Ar-programmin/ar-os-.git
-cd ar-os-
-sh scripts/install.sh
+sh scripts/install.sh --yes
 ```
 
-The script runs a resource preflight, asks you to confirm, installs the AR-OS desktop packages, and configures the desktop. It **does not** create users, change passwords, erase disks, partition drives, or format filesystems. Follow `setup-alpine` for those operating-system installation steps.
+Setup installs packages from the configured Alpine repositories and configures the desktop. Existing tint2, Openbox autostart, hostname, and MOTD files are backed up with `.ar-os-v0.5.1.1-backup` suffixes before replacement. The installer does not create user accounts, set passwords, or install Alpine onto a disk.
 
-After installation, log in as your regular user on a local console and run:
+After setup, sign in as your regular user on a local console and run:
 
 ```sh
 startx
 ```
 
-If X starts but the desktop does not, check that the user is in the `video` and `input` groups as appropriate for the device and review `/var/log/Xorg.0.log`.
-
-## Desktop and apps
+## Desktop
 
 - Openbox window manager and tint2 taskbar
-- Original blue aquatic wallpaper and PCManFM desktop
-- AR-OS launcher, file manager, task manager, and App Shop shortcuts
-- **Calculator** — launch it from the AR-OS app menu or run `ar-os-calculator`; it opens Galculator
-- Terminal and clock utilities
+- PCManFM desktop and the current AR-OS wallpaper
+- Application launcher, Files, Task Manager, App Shop, and Terminal
+- Calculator: choose it from the AR-OS menu or run `ar-os-calculator` (Galculator)
 
-The calculator requires the `galculator` Alpine package, which is included in the package manifest. Resource use varies by hardware and workload; the former idle RAM and disk figures are estimates, not guarantees.
+Resource use and package availability depend on hardware and Alpine repositories.
+
+## Wallpapers for v0.5.1.1
+
+The two supplied landscape images are intended as selectable desktop backgrounds. To include the exact photographs in the repository/build, add them as `config/backgrounds/mountain.jpg` and `config/backgrounds/meadow.jpg` (or provide direct image URLs). The chat attachments are not available to the repository file-writing tool as raw image files, so they cannot be embedded faithfully from this turn alone. The setup continues to use the included AR-OS wallpaper until those image assets are added.
 
 ## Optional ISO build
 
-The ISO build is experimental. Build only on an Alpine Linux x86_64 host with network access and test the resulting image in a virtual machine before relying on it. The ISO is not the guided installer above; disk installation is still performed using Alpine's installer.
+The ISO build is experimental. Build only on Alpine Linux x86_64, then test in a virtual machine before relying on it. It is separate from the installed-system setup described above.
 
 ```sh
 sudo -i
@@ -50,22 +65,17 @@ cd ar-os-
 sh scripts/build-iso.sh
 ```
 
-The build script reports the generated file location and checksum on success. A successful build has not been tested on every firmware or device.
+A successful build does not guarantee compatibility with every device or firmware.
 
-## Repository map
+## Project map
 
-- `scripts/install.sh` — guided, non-destructive configuration installer
-- `scripts/preflight.sh` — checks Alpine prerequisites and reports resources
-- `scripts/configure.sh` — installs packages and configures the desktop
+- `scripts/install.sh` — guided setup with `--check-only` and `--yes`
+- `scripts/preflight.sh` — read-only system and repository checks
+- `scripts/configure.sh` — package installation and desktop setup with config backups
 - `scripts/ar-os-calculator` — Galculator launcher
-- `scripts/ar-os-menu` — desktop application menu
-- `config/packages.txt` — required package manifest
-- `build/ar-os.profile` — Alpine ISO profile
+- `config/packages.txt` — desktop package manifest
+- `config/ar-os-wallpaper.svg` — included default wallpaper
 - `scripts/build-iso.sh` — experimental ISO build entry point
-
-## Web applications
-
-YouTube and Roblox are web services, not native Linux desktop applications. Browser compatibility depends on available Alpine packages. Roblox is not officially supported on Alpine Linux.
 
 ## License
 
