@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+
+# AR-OS v0.5 clock: small always-on-top digital window.
+if [ -z "${DISPLAY:-}" ]; then
+    echo "Clock requires an X session." >&2
+    exit 1
+fi
+
+command -v yad >/dev/null 2>&1 || {
+    xterm -title 'AR-OS Clock' -geometry 28x3 -e sh -c 'while :; do clear; date "+%H:%M:%S\n%A, %d %B %Y"; sleep 1; done'
+    exit 0
+}
+yad --no-buttons --on-top --skip-taskbar --fixed --title='AR-OS Clock' \
+    --text "<span size='26000'>$(date '+%H:%M')</span>\n$(date '+%A, %d %B %Y')" \
+    --width=180 --height=110 --geometry=+100%-130+55 &

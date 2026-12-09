@@ -1,25 +1,41 @@
 #!/bin/sh
-# Simple AR-OS desktop launcher.
 set -eu
+
+if [ -n "${DISPLAY:-}" ] || [ -n "${WAYLAND_DISPLAY:-}" ]; then
+    exec ar-os-menu
+fi
+
+case "${1:-}" in
+    -h|--help)
+        echo "Usage: ar-os-menu"
+        exit 0
+        ;;
+    "") ;;
+    *) echo "Unknown option: $1" >&2; exit 2 ;;
+esac
+
 if [ -z "${DISPLAY:-}" ] || ! command -v dialog >/dev/null 2>&1; then
     echo "Run ar-os-menu from the AR-OS graphical desktop." >&2
     exit 1
 fi
+
 while :; do
-    choice=$(dialog --clear --stdout --title 'AR-OS v0.4' \
-        --menu 'Choose an app:' 16 60 6 \
-        files 'Files' \
-        terminal 'Terminal' \
+    choice=$(dialog --clear --stdout --title 'AR-OS v0.5' \
+        --menu 'Choose an app:' 18 64 8 \
+        files 'Files — browse folders' \
+        terminal 'Terminal — command line' \
         task 'Task Manager — RAM and processes' \
+        memory 'Memory — resource summary' \
         shop 'App Shop — browser and web apps' \
-        memory 'RAM summary' \
+        clock 'Clock — current time' \
         close 'Close launcher' 2>/dev/tty) || exit 0
     case "$choice" in
         files) ar-os-files & ;;
         terminal) xterm & ;;
         task) ar-os-task-manager & ;;
-        shop) ar-os-app-shop & ;;
         memory) xterm -title 'AR-OS Memory' -e ar-os-memory & ;;
+        shop) ar-os-app-shop & ;;
+        clock) ar-os-clock & ;;
         close) exit 0 ;;
     esac
 done

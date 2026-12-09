@@ -1,6 +1,6 @@
 #!/bin/sh
-# Start AR-OS desktop, or show the app launcher inside an existing X session.
 set -eu
+
 if [ -n "${DISPLAY:-}" ]; then
     exec ar-os-menu
 fi

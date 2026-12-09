@@ -1,11 +1,18 @@
-# Required base packages for the AR-OS v0.4.1 desktop.
-# Chromium is intentionally optional: it increases disk and RAM use.
-xorg-server
-xinit
+# AR-OS v0.5 package manifest
+# Keep Chrome and other large applications optional.
+bash
 openbox
 tint2
 pcmanfm
+feh
+conky
+yad
+xorg-server
+xinit
 xterm
-xmessage
+xdialog
 dialog
 procps
+util-linux
+ntpsec
+networkmanager

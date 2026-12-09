@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+
+if [ -z "${DISPLAY:-}" ]; then
+    echo "AR-OS desktop widgets require an X session." >&2
+    exit 1
+fi
+
+# Create original, lightweight desktop widgets. These are intentionally
+# independent from the taskbar and positioned on the right side.
+if command -v conky >/dev/null 2>&1 && [ -r /etc/xdg/ar-os/conky.conf ]; then
+    conky -d -c /etc/xdg/ar-os/conky.conf
+fi
+
+# Keep a desktop icon and native calendar launcher available.
+if command -v pcmanfm >/dev/null 2>&1; then
+    pcmanfm --desktop &
+fi

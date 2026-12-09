@@ -1,23 +1,21 @@
-profile="AR-OS v0.4.1.1 x86_64"
+# AR-OS v0.5 build profile
+profile="AR-OS v0.5 x86_64"
 arch="x86_64"
-kernel_cmdline="quiet nomodeset"
+kernel_cmdline="quiet"
 
 packages="\
   alpine-base \
   alpine-conf \
   linux-lts \
-  e2fsprogs \
-  dosfstools \
-  partx \
-  sfdisk \
-  util-linux \
-  xorg-server \
-  xinit \
   openbox \
   tint2 \
   pcmanfm \
+  feh \
+  conky \
+  yad \
+  xorg-server \
+  xinit \
   xterm \
-  xmessage \
   dialog \
   procps \
 "
