@@ -1,0 +1,33 @@
+#!/bin/sh
+# Windows 7 Lite-inspired Start menu wrapper for AR-OS.
+set -eu
+if [ -z "${DISPLAY:-}" ] || ! command -v dialog >/dev/null 2>&1; then
+    echo "Run from the AR-OS graphical desktop." >&2
+    exit 1
+fi
+while :; do
+    choice=$(dialog --clear --stdout --title 'AR-OS v0.6.1  |  Start' \
+        --menu 'Pinned and recent programs' 20 72 10 \
+        files 'Documents and Files' \
+        desktop 'Desktop Applications' \
+        terminal 'Command Prompt / Terminal' \
+        calculator 'Calculator' \
+        task 'Task Manager' \
+        memory 'Memory Summary' \
+        shop 'App Shop' \
+        clock 'Clock' \
+        shutdown 'Session Menu' \
+        close 'Close Start Menu' 2>/dev/tty) || exit 0
+    case "$choice" in
+        files) ar-os-files & ;;
+        desktop) ar-os-desktop & ;;
+        terminal) xterm & ;;
+        calculator) ar-os-calculator & ;;
+        task) ar-os-task-manager & ;;
+        memory) xterm -title 'AR-OS Memory' -e ar-os-memory & ;;
+        shop) ar-os-app-shop & ;;
+        clock) ar-os-clock & ;;
+        shutdown) ar-os-session-menu & ;;
+        close) exit 0 ;;
+    esac
+done

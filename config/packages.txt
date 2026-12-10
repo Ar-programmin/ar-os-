@@ -1,4 +1,4 @@
-# AR-OS v0.6 desktop package manifest
+# AR-OS v0.6.1 Lite package manifest
 bash
 openbox
 openbox-xdg-autostart
@@ -13,6 +13,7 @@ xorg-server
 xinit
 xterm
 dialog
+doas
 procps
 util-linux
 ntpsec

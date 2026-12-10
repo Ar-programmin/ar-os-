@@ -1,23 +1,18 @@
 #!/bin/sh
-# Start AR-OS v0.6 desktop components for the logged-in user.
+# Start AR-OS v0.6.1 desktop components for the logged-in user.
 set -eu
-if [ -z "${DISPLAY:-}" ]; then
-    echo "Start this session with ar-os from a local console." >&2
-    exit 1
-fi
+[ -n "${DISPLAY:-}" ] || { echo "Start with ar-os from a local console." >&2; exit 1; }
 
-# Apply wallpaper before drawing desktop icons; use a delayed retry because
-# some X sessions initialize the root window asynchronously.
 if command -v ar-os-wallpaper >/dev/null 2>&1; then
     ar-os-wallpaper || true
 fi
 if command -v pcmanfm >/dev/null 2>&1; then
     pcmanfm --desktop --profile=AR-OS >/dev/null 2>&1 &
 fi
-if command -v conky >/dev/null 2>&1 && [ -r /etc/xdg/ar-os/conky.conf ]; then
-    conky -d -c /etc/xdg/ar-os/conky.conf >/dev/null 2>&1 || true
-fi
 if command -v tint2 >/dev/null 2>&1; then
     tint2 -c /etc/xdg/tint2/ar-os.tint2rc >/dev/null 2>&1 &
+fi
+if command -v conky >/dev/null 2>&1 && [ -r /etc/xdg/ar-os/conky.conf ]; then
+    conky -d -c /etc/xdg/ar-os/conky.conf >/dev/null 2>&1 || true
 fi
 exec openbox-session

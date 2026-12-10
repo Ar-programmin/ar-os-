@@ -1,25 +1,27 @@
 #!/bin/sh
-# Apply AR-OS's bundled wallpaper reliably. Convert SVG to PNG first because
-# feh builds commonly lack SVG decoding support.
+# Fix v0.6 wallpaper rendering: convert the bundled SVG to PNG locally.
 set -eu
+if [ -z "${DISPLAY:-}" ]; then exit 1; fi
 
-if [ -z "${DISPLAY:-}" ]; then
-    echo "Wallpaper setup needs an X desktop session." >&2
-    exit 1
-fi
-
-svg=/usr/share/backgrounds/ar-os/ar-os-v0.6.svg
+svg=/usr/share/backgrounds/ar-os/ar-os-v0.6.1.svg
 cache_dir=${XDG_CACHE_HOME:-"${HOME:-/tmp}/.cache"}/ar-os
-png="$cache_dir/wallpaper-v0.6.png"
+png="$cache_dir/wallpaper-v0.6.1.png"
 mkdir -p "$cache_dir"
 
 if [ -r "$svg" ] && command -v rsvg-convert >/dev/null 2>&1 && command -v feh >/dev/null 2>&1; then
-    if rsvg-convert --format=png --output="$png" "$svg" && feh --no-fehbg --bg-fill "$png"; then
-        exit 0
+    if rsvg-convert --format=png --width=1920 --height=1080 --output="$png" "$svg" 2>/dev/null; then
+        if feh --no-fehbg --bg-fill "$png" 2>/dev/null; then
+            exit 0
+        fi
     fi
 fi
 
-# Always show a blue desktop if conversion or image rendering is unavailable.
+# Retry with the exact source if feh supports SVG on the target build.
+if [ -r "$svg" ] && command -v feh >/dev/null 2>&1; then
+    feh --no-fehbg --bg-fill "$svg" 2>/dev/null && exit 0
+fi
+
+# Deterministic fallback when rendering tools are unavailable.
 if command -v xsetroot >/dev/null 2>&1; then
     xsetroot -solid '#0877c6'
 fi

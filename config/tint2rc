@@ -1,34 +1,34 @@
-# AR-OS v0.6 — modern blue-glass taskbar
+# AR-OS v0.6.1 — Windows 7 Lite inspired
 panel_monitor = all
 panel_position = bottom center horizontal
-panel_size = 100% 44
+panel_size = 100% 48
 panel_margin = 0 0
-panel_padding = 8 4 8
+panel_padding = 7 4 7
 panel_background_id = 1
 panel_items = LTSBC
 
-rounded = 4
+rounded = 6
 border_width = 1
-background_color = #082b50 94
-border_color = #8bdcff 65
+background_color = #08284a 92
+border_color = #aeeaff 72
 
-# Compact launcher dock with familiar pinned-app layout.
-launcher_padding = 5 3 7
+launcher_padding = 5 3 8
 launcher_background_id = 0
-launcher_icon_size = 26
-launcher_item_app = /usr/share/applications/ar-os-menu.desktop
+launcher_icon_size = 30
+launcher_item_app = /usr/share/applications/ar-os-start.desktop
 launcher_item_app = /usr/share/applications/ar-os-files.desktop
 launcher_item_app = /usr/share/applications/ar-os-task-manager.desktop
 launcher_item_app = /usr/share/applications/ar-os-calculator.desktop
 launcher_item_app = /usr/share/applications/ar-os-terminal.desktop
+launcher_item_app = /usr/share/applications/ar-os-app-shop.desktop
 
 taskbar_mode = single_desktop
-taskbar_padding = 4 3 4
+taskbar_padding = 5 3 5
 taskbar_background_id = 0
 taskbar_active_background_id = 2
-taskbar_name = 0
+taskbar_name = 1
 taskbar_name_font = sans 9
-taskbar_name_font_color = #f4fbff 100
+taskbar_name_font_color = #eaf8ff 100
 taskbar_name_active_font_color = #ffffff 100
 taskbar_name_padding = 6 3
 taskbar_distribute_size = 1
@@ -38,23 +38,23 @@ time1_font = sans 10
 time1_font_color = #ffffff 100
 time2_format = %a %d %b
 time2_font = sans 8
-time2_font_color = #d8efff 95
-clock_padding = 9 2
+time2_font_color = #e0f4ff 95
+clock_padding = 10 3
 clock_background_id = 0
 
 systray_padding = 5 3 5
 systray_background_id = 0
 systray_sort = ascending
-systray_icon_size = 18
+systray_icon_size = 20
 
 tooltip = 1
 tooltip_padding = 5 5
-tooltip_show_timeout = 500
+tooltip_show_timeout = 400
 tooltip_hide_timeout = 300
 tooltip_background_id = 3
 tooltip_font_color = #ffffff 100
 tooltip_font = sans 9
 
-background1 = #082b50 94
-background2 = #167fc0 78
-background3 = #102e4c 96
+background1 = #08284a 92
+background2 = #1a86c7 82
+background3 = #123452 96
